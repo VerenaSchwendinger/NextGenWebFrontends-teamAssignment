@@ -11,7 +11,7 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
 
   // PWA module: manifest + service worker (Workbox), see docs/schritt3/01-pwa-setup.md
-  modules: ['@vite-pwa/nuxt'],
+  modules: ['@vite-pwa/nuxt', '@nuxt/eslint'],
 
   // Global design tokens from /tokens (~~ points to the project root)
   css: ['~~/tokens/tokens.css'],
