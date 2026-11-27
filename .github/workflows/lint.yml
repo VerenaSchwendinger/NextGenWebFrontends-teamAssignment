@@ -13,6 +13,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      # Same npm version as locally, npm 10 (bundled with Node 22) reads the lock file differently and npm ci fails
+      - run: npm install -g npm@11.19.0
       # postinstall runs nuxt prepare, which generates .nuxt/eslint.config.mjs
       - run: npm ci
       - run: npm run lint
