@@ -1,6 +1,13 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import data from './app/data/conference-data.json'
 
+
+// HTTP status codes the service worker may cache (0 = opaque cross-origin response)
+const HTTP_OK = 200
+const OPAQUE_RESPONSE = 0
+// 60 * 60 * 24 * 365, written as a literal because the lint rule also flags arithmetic
+const ONE_YEAR_IN_SECONDS = 31_536_000
+
 // Service worker plugin: answers a failed page request with the precached offline page
 const offlineFallback = {
   handlerDidError: async () => caches.match('/offline', { ignoreSearch: true }),
@@ -104,7 +111,7 @@ export default defineNuxtConfig({
           handler: 'StaleWhileRevalidate',
           options: {
             cacheName: 'conference-data',
-            cacheableResponse: { statuses: [200] }, // never cache a server error
+            cacheableResponse: { statuses: [HTTP_OK] }, // never cache a server error
           },
         },
         // Session pages (server-rendered with swr: 60): Stale-While-Revalidate,
@@ -117,7 +124,7 @@ export default defineNuxtConfig({
           handler: 'StaleWhileRevalidate',
           options: {
             cacheName: 'session-pages',
-            cacheableResponse: { statuses: [200] },
+            cacheableResponse: { statuses: [HTTP_OK] },
             expiration: { maxEntries: 50 }, // overview + detail pages, keeps storage bounded
             plugins: [offlineFallback],
           },
@@ -129,8 +136,8 @@ export default defineNuxtConfig({
           handler: 'CacheFirst',
           options: {
             cacheName: 'google-fonts-stylesheets',
-            expiration: { maxEntries: 5, maxAgeSeconds: 60 * 60 * 24 * 365 },
-            cacheableResponse: { statuses: [0, 200] },
+            expiration: { maxEntries: 5, maxAgeSeconds: ONE_YEAR_IN_SECONDS },
+            cacheableResponse: { statuses: [OPAQUE_RESPONSE, HTTP_OK] },
           },
         },
         {
@@ -138,8 +145,8 @@ export default defineNuxtConfig({
           handler: 'CacheFirst',
           options: {
             cacheName: 'google-fonts-webfonts',
-            expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 365 },
-            cacheableResponse: { statuses: [0, 200] },
+            expiration: { maxEntries: 20, maxAgeSeconds: ONE_YEAR_IN_SECONDS },
+            cacheableResponse: { statuses: [OPAQUE_RESPONSE, HTTP_OK] },
           },
         },
         // Offline page ("Worst Case"): any page request that fails and has no

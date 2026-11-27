@@ -64,7 +64,7 @@ watch(() => route.fullPath, close)
         </li>
       </ul>
     </nav>
-    <img src="/logo.svg" alt="" class="app-header__mark" width="40" height="40" />
+    <img src="/logo.svg" alt="" class="app-header__mark" width="40" height="40" >
   </header>
 </template>
 
