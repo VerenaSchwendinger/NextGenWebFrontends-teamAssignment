@@ -10,7 +10,8 @@
     "postinstall": "nuxt prepare",
     "lint": "eslint . --max-warnings=0",
     "lint:fix": "eslint . --fix ",
-    "typecheck": "nuxi typecheck"
+    "typecheck": "nuxi typecheck",
+    "prepare": "husky"
   },
   "dependencies": {
     "nuxt": "^4.6.1",
@@ -23,6 +24,7 @@
     "@vite-pwa/assets-generator": "^1.0.4",
     "@vite-pwa/nuxt": "^1.1.1",
     "eslint": "^10.16.0",
+    "husky": "^9.1.7",
     "typescript": "^6.0.3",
     "vue-tsc": "^3.3.14"
   },
