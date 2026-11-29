@@ -6,11 +6,13 @@ defineProps<{
   sessions: readonly DeepReadonly<Session>[]
   tracksById: Map<string, Track>
   roomsById: Map<string, Room>
+  // id of the heading that names the list for screen readers
+  labelledby?: string
 }>()
 </script>
 
 <template>
-  <ul v-if="sessions.length" class="session-list">
+  <ul v-if="sessions.length" class="session-list" :aria-labelledby="labelledby">
     <li v-for="session in sessions" :key="session.id">
             <SessionCard
         :session="session"
