@@ -115,3 +115,20 @@ _Einsatz von KI bei Teil B (Linter als Qualitäts-Gate) für Ctrl Alt Meet. Bran
 **Stelle** … [eintragen]
 
 **Begründung** … [eintragen]
+
+---
+
+## Cross-Review durch Verena Schwendinger (2026-11-29)
+
+**Geprüft** `eslint.config.mjs`, `.husky/pre-commit`, `.github/workflows/lint.yml` und dieses AI-LOG.
+
+**Ergebnis** Alle Mindestanforderungen von B sind erfüllt: Regel gegen `any`, Regeln gegen AI-Code-Smells (`no-unused-vars`, `no-magic-numbers`, `no-console`, `eqeqeq`), Pre-Commit-Hook und GitHub Action blockieren bei Fehlern, zusätzlich `nuxi typecheck`. Die Prüfmethoden sind für mich nachvollziehbar und durch Screenshots belegt.
+
+**Eigene Gegenprobe** Den Hook habe ich bei mir selbst ausgelöst (Windows, VS Code). Eine Testdatei mit `any`, `==`, `console.log` und einer Magic Number wurde mit vier Fehlern und `husky - pre-commit script failed (code 1)` abgelehnt, es entstand kein Commit (siehe Tabelle, Zeile „Hook bei Verena“).
+
+**Direkt umgesetzt (in Absprache mit Franziska)**
+- README, Abschnitt „Qualitäts-Gate“: „mit `npm install` automatisch eingerichtet“ geändert auf „mit `npm ci` … (npm 11.19.0 wie in der CI)“. Grund: Bei mir scheiterte `npm ci` mit npm 10, und die Fehlermeldung schlug `npm install` vor. Das hätte die `package-lock.json` umgeschrieben.
+- README: Hinweis zu Windows ergänzt. Grund: Der Hook scheiterte bei mir in GitHub Desktop an der WSL-Bash, in VS Code lief er.
+
+**Anregung, nicht umgesetzt**
+- `.gitattributes` um `* text=auto eol=lf` ergänzen, damit Windows-Commits nicht mit CRLF ankommen. Das betrifft die Konfiguration aus B und bleibt Franziskas Entscheidung.

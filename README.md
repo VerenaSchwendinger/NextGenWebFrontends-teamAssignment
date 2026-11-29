@@ -71,8 +71,10 @@ Lint und Typecheck laufen an zwei Stellen und blockieren bei Fehlern. Die Begrü
 
 | Sperre | Datei | Wann |
 |---|---|---|
-| Pre-Commit-Hook (Husky) | `.husky/pre-commit` | vor jedem lokalen Commit, wird mit `npm install` automatisch eingerichtet |
+| Pre-Commit-Hook (Husky) | `.husky/pre-commit` | vor jedem lokalen Commit, wird mit `npm ci` automatisch eingerichtet (npm 11.19.0 wie in der CI) |
 | GitHub Action | `.github/workflows/lint.yml` | bei jedem Push und Pull Request, fängt auch `git commit --no-verify` ab |
+
+Unter Windows läuft der Hook über VS Code oder das Terminal. In GitHub Desktop scheitert er mit `execvpe(/bin/bash) failed`, weil dort die WSL-Bash statt der Git-Bash gefunden wird. Mit npm 10 schlägt `npm ci` fehl (`Missing: crossws@0.4.17 from lock file`), vorher `npm install -g npm@11.19.0` ausführen und nicht auf `npm install` ausweichen, weil das die `package-lock.json` umschreibt.
 
 Die Regeln stehen in der `eslint.config.mjs`. Zusätzlich zur Nuxt-Konfiguration sind `no-explicit-any`, `no-unused-vars`, `no-magic-numbers`, `no-console` und `eqeqeq` auf `error` gesetzt.
 
