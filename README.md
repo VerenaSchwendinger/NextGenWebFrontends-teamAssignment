@@ -27,9 +27,9 @@ Die App läuft danach unter http://localhost:3000.
 ```bash
 npm run build     # Produktionsbuild erstellen
 npm run preview   # Produktionsbuild lokal testen
-npm run lint       # ESLint, bricht schon bei einer Warnung ab
-npm run lint:fix   # automatisch behebbare Lint-Fehler korrigieren
-npm run typecheck  # Typprüfung inklusive Vue-Templates (vue-tsc)
+npm run lint      # ESLint, bricht schon bei einer Warnung ab
+npm run lint:fix  # automatisch behebbare Lint-Fehler korrigieren
+npm run typecheck # Typprüfung inklusive Vue-Templates (vue-tsc)
 ```
 
 ## Rendering-Strategie
@@ -142,15 +142,15 @@ Antworten zu Schritt 4, zuerst einzeln, danach eine gemeinsame Schlussbemerkung.
 
 **i. Was hat mich beim AI-Einsatz am meisten überrascht?**
 
-Überrascht hat mich, wie unterschiedlich verlässlich Claude ist. Die schwierige Diagnose stimmte. Als die GitHub Action rot war, obwohl lokal alles lief, fand Claude heraus, dass npm 10 unsere mit npm 11 geschriebene package-lock.json anders auflöst. Bei einfachen Dingen lag Claude daneben. const unused = 5 wird nicht als Magic Number gemeldet, und die Zeilennummern in der nuxt.config.ts stammten aus einem alten Lint-Lauf.
+Überrascht hat mich, wie unterschiedlich verlässlich Claude ist. Die schwierige Diagnose stimmte. Als die GitHub Action rot war, obwohl lokal alles lief, fand Claude heraus, dass npm 10 unsere mit npm 11 geschriebene `package-lock.json` anders auflöst. Selbst hätte ich dort lange gesucht. Bei einfachen Dingen lag Claude daneben. `const unused = 5` wird nicht als Magic Number gemeldet, und die Zeilennummern in der `nuxt.config.ts` stammten aus einem alten Lint-Lauf. Seitdem prüfe ich jede Vorhersage über ein Tool mit einem echten Lauf, deshalb habe ich jede Regel einzeln mit `app/lint-test.ts` ausgelöst.
 
 **ii. Wo habe ich einen AI-Vorschlag bewusst abgelehnt oder stark verändert?**
 
-Beim ersten Lint-Lauf kamen alle zwölf Fehler aus den Workbox-Regeln der nuxt.config.ts. Die einfache Lösung wäre gewesen, no-magic-numbers für diese Datei abzuschalten. Das habe ich abgelehnt. Ein Gate, das beim ersten Treffer eine Ausnahme bekommt, gibt beim nächsten AI-Code genauso nach. Jetzt gibt es benannte Konstanten wie HTTP_OK und ONE_YEAR_IN_SECONDS. In der CI hat Claude npm@12 vorgeschlagen. Nach npm -v habe ich genau 11.19.0 gepinnt, damit CI und lokal gleich laufen. Beide Vorschläge hätten funktioniert, das Gate aber weniger streng oder weniger reproduzierbar gemacht.
+Beim ersten Lint-Lauf kamen alle zwölf Fehler aus den Workbox-Regeln der `nuxt.config.ts`. Die einfache Lösung wäre gewesen, `no-magic-numbers` für diese Datei abzuschalten. Das habe ich abgelehnt. Ein Gate, das beim ersten Treffer eine Ausnahme bekommt, gibt beim nächsten AI-Code genauso nach. Jetzt gibt es benannte Konstanten wie `HTTP_OK` und `ONE_YEAR_IN_SECONDS`. In der CI hat Claude `npm@12` vorgeschlagen. Nach `npm -v` habe ich genau 11.19.0 gepinnt, damit CI und lokal gleich laufen. Beide Vorschläge hätten funktioniert, das Gate aber weniger streng oder weniger reproduzierbar gemacht.
 
 **iii. Wo würde ich AI künftig bewusst nicht einsetzen?**
 
-Bei Sicherheit und Berechtigungen entscheide ich selbst. allowScripts pauschal mit --all freizugeben oder npm audit fix --force hätte die Installation schnell gelöst, aber alle Install-Scripts erlaubt oder Major-Upgrades erzwungen. Freigegeben habe ich nur esbuild@0.28.2. Auch den Nachweis, dass das Gate blockt, überlasse ich nicht der AI. Claude hatte vorhergesagt, welche Zeilen no-magic-numbers meldet, und lag falsch. Ob eine Regel oder Sperre greift, zeigt nur der echte Lauf, also der blockierte Commit, der rote CI-Log und der gesperrte PR.
+Bei Sicherheit und Berechtigungen entscheide ich selbst. `allowScripts` pauschal mit `--all` freizugeben oder `npm audit fix --force` hätte die Installation schnell gelöst, aber alle Install-Scripts erlaubt oder Major-Upgrades erzwungen. Freigegeben habe ich nur `esbuild@0.28.2`. Auch den Nachweis, dass das Gate blockt, überlasse ich nicht der AI. Claude hatte vorhergesagt, welche Zeilen `no-magic-numbers` meldet, und lag falsch. Ob eine Regel oder Sperre greift, zeigt nur der echte Lauf, also der blockierte Commit, der rote CI-Log und der gesperrte PR. Erst mit dem Ruleset auf `main` war der Merge wirklich gesperrt.
 
 ### Verena Schwendinger (Teil A, Barrierefreiheit)
 

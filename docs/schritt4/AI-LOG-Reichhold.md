@@ -10,7 +10,7 @@ _Einsatz von KI bei Teil B (Linter als Qualitäts-Gate) für Ctrl Alt Meet. Bran
 - **Prompt** „bitte erkläre assignment 06b, eine aufstellung, möglichkeiten, was könnte mit ai-unterstützung erweitert oder refactoret werden? und erstelle einen ersten draft“ [Angabe 06b als PDF angehängt]
 - **Zweck** Überblick über die vier Teilaufgaben und eine Scope-Entscheidung für A, die zum bestehenden Code passt, statt zu den Beispielen der Angabe
 - **Übernommen** Die Analyse, dass beide Filter-Beispiele der Angabe bereits umgesetzt sind (`level` und die UND-Verknüpfung von `track` und `day` in `useSessionFilter.ts`). Die Bewertung der Varianten (Format-Filter als einziger echter neuer Filter, Debouncing bei 20 Sessions und `<select>`-Feldern ohne messbaren Effekt). Der Hinweis, dass das Schritt-3-Log nur drei der jetzt sieben Pflichtfelder hatte.
-- **Korrigiert/Abgelehnt** Den Vorschlag getrennter Branches pro Person haben wir verworfen und wie in den bisherigen Schritten einen gemeinsamen Branch (`06b_aiWorkflow`) angelegt. Die Autorschaft bleibt über die Commit-Autoren nachvollziehbar.
+- **Korrigiert/Abgelehnt** Den Vorschlag getrennter Branches pro Person haben wir verworfen und wie in den bisherigen Schritten einen gemeinsamen Branch (`06b_aiWorkflow`) angelegt. Die Autorschaft bleibt über die Commit-Autoren nachvollziehbar. Den Format-Filter haben wir nicht umgesetzt. Vor der Umsetzung haben Verena und ich uns per Nachricht gemeinsam für Barrierefreiheit entschieden, weil das die einzige Variante mit echten Mängeln im bestehenden Code war.
 - **Prüfmethode** Manuelles Review der Aussagen gegen den Code (`useSessionFilter.ts`, `conference-data.json`, Verteilung der Formate 16 Vortrag, 3 Workshop, 1 Podium). `git log` bestätigte, dass bisher kein Linter, Hook oder Workflow existierte.
 
 ### 2026-11-24 · Konzept für das Gate
@@ -20,7 +20,7 @@ _Einsatz von KI bei Teil B (Linter als Qualitäts-Gate) für Ctrl Alt Meet. Bran
 - **Zweck** Eine Architektur für das Gate, die nicht nur lokal wirkt, plus Regelauswahl gegen typische AI-Code-Smells
 - **Übernommen** Zwei Sperren statt einer. Husky als Pre-Commit-Hook (lokal, schnelles Feedback) und eine GitHub Action (fängt `git commit --no-verify` ab, läuft in frischer Umgebung). ESLint statt Biome, weil `@nuxt/eslint` `.vue`-Dateien inklusive Template vollständig parst. Flat Config über `withNuxt()`, ergänzt um `no-explicit-any`, `no-unused-vars`, `no-magic-numbers`, `no-console` und `eqeqeq`, alle auf `error`. `--max-warnings=0`, damit auch Regeln auf Warnstufe den Exit-Code auf 1 setzen. Zusätzlich `nuxi typecheck` (vue-tsc), weil `tsc --noEmit` die Vue-Templates nicht versteht.
 - **Korrigiert/Abgelehnt** Am Konzept nichts verworfen.
-- **Prüfmethode** Das Konzept habe ich nicht vorab als richtig angenommen, sondern in den folgenden Einträgen Teil für Teil nachgewiesen. Jede Regel einzeln mit `app/lint-test.ts` ausgelöst (5 errors, Commit `ce7b26d`), Block im Hook (`code 1`) und in der CI (Lint #3 rot).
+- **Prüfmethode** Manuelles Review gegen die Mindestanforderungen aus Teil B der Angabe (Regel gegen `any`, Regel gegen AI-Code-Smells, blockierender Hook oder CI-Check, `tsc --noEmit` empfohlen). Alle Punkte sind abgedeckt, `tsc --noEmit` ist durch `nuxi typecheck` ersetzt, weil es die Vue-Templates nicht prüft. Die Wirksamkeit habe ich danach Teil für Teil nachgewiesen (5 errors mit `app/lint-test.ts` auf Stand `ce7b26d`, Testdatei nicht committet, Hook mit `code 1`, CI Lint #3 rot).
 
 ### 2026-11-27 · Installation scheitert an npm `allowScripts`
 
@@ -47,7 +47,7 @@ _Einsatz von KI bei Teil B (Linter als Qualitäts-Gate) für Ctrl Alt Meet. Bran
 - **Zweck** Sicherstellen, dass jede konfigurierte Regel tatsächlich greift, statt aus einer leeren Ausgabe auf ein funktionierendes Gate zu schließen
 - **Übernommen** Testdatei mit je einem Verstoß pro Regel. Alle fünf Regeln haben angeschlagen. Danach `typescript` und `vue-tsc` installiert und `nuxi typecheck` als Script ergänzt.
 - **Korrigiert/Abgelehnt** Claude hatte vorhergesagt, dass auch `const unused = 5` und `export const value: any = 42` als Magic Numbers gemeldet werden. Das ist falsch. Eine Zahl, die direkt einer `const` zugewiesen wird, gilt für die Regel als benannt, gemeldet wurde nur die `3` im Vergleich.
-- **Prüfmethode** Linter-Lauf mit absichtlich fehlerhafter Datei, 5 errors, Exit-Code 1. `npm run typecheck` auf dem Bestandscode mit Exit-Code 0. Commit `ce7b26d`.
+- **Prüfmethode** Linter-Lauf mit absichtlich fehlerhafter Datei, 5 errors, Exit-Code 1. `npm run typecheck` auf dem Bestandscode mit Exit-Code 0. Stand `ce7b26d`, Testdatei nicht committet.
 
 ### 2026-11-27 · Pre-Commit-Hook mit Husky
 
