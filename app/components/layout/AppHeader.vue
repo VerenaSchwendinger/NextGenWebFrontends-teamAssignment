@@ -82,6 +82,11 @@ watch(() => route.fullPath, close)
   background: var(--color-action);
 }
 
+/* The global focus ring has the same color as the header background, so it would be invisible here */
+.app-header :focus-visible {
+  outline-color: var(--color-on-action);
+}
+
 .app-header__logo {
   display: inline-flex;
   align-items: center;
