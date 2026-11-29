@@ -73,7 +73,7 @@ _Einsatz von KI bei Teil B (Linter als Qualitäts-Gate) für Ctrl Alt Meet. Bran
 - **Prompt** „fianl run, nohcmal alles testen ob auch alles stimmt“
 - **Zweck** Nachweisen, dass die CI fehlerhaften Code auch dann blockiert, wenn der lokale Hook umgangen wird
 - **Übernommen** Testbranch `test/lint-gate` mit `app/lint-test.ts`, Commit bewusst mit `--no-verify`, Push. Der Hook wurde vorher ohne `--no-verify` noch einmal ausgelöst, um den Unterschied zu zeigen.
-- **Korrigiert/Abgelehnt** Nichts verworfen. Bewusst nicht auf `06b_aiWorkflow` getestet, sondern auf einem eigenen Branch, damit `app/lint-test.ts` nie in den Arbeitsstand oder nach `main` gelangt.
+- **Korrigiert/Abgelehnt** Nichts verworfen. Bewusst nicht auf `06b_aiWorkflow` getestet, sondern auf einem eigenen Branch, damit `app/lint-test.ts` nie in den Arbeitsstand oder nach `main` gelangt. Die Annahme, dass ein roter Check den Merge nach `main` sperrt, stimmte erst, nachdem Verena ein Ruleset mit Pflicht-Check `lint` angelegt hatte (siehe Tabelle, PR ohne und mit Ruleset).
 - **Prüfmethode** Lint #3 auf `test/lint-gate` rot. Im Log sind `npm ci` grün und `npm run lint` rot mit denselben fünf Fehlern wie lokal, `Process completed with exit code 1`, `npm run typecheck` übersprungen. Die CI ist also wegen der Regelverstöße gescheitert und nicht wegen der Umgebung. Commit `8ef5396`. Nachweis in den Screenshots [Pre-Commit und --no-verify](assets/b_pre-commit-blockiert.png) und [CI Log](assets/b_ci-blockiert-log.png).
 
 ---
@@ -88,15 +88,15 @@ _Einsatz von KI bei Teil B (Linter als Qualitäts-Gate) für Ctrl Alt Meet. Bran
 | CI auf sauberem Stand | grün (Lint #2) | ![CI Übersicht](assets/b_ci-blockiert-uebersicht.png) |
 | CI nach `--no-verify` | rot bei `npm run lint` (Lint #3) | ![CI Log](assets/b_ci-blockiert-log.png) |
 | Pull Request mit rotem Check, ohne Ruleset | Check rot, Merge trotzdem möglich | ![PR ohne Ruleset](assets/b_pr-ohne-ruleset.png) |
-| Pull Request mit rotem Check, mit Ruleset | … [Ergebnis eintragen] | ![PR gesperrt](assets/b_pr-gesperrt.png) | 
-| Hook bei Verena | … [Ergebnis eintragen] | … |
+| Pull Request mit rotem Check, mit Ruleset | Merge gesperrt („Required checks failing“) | ![PR gesperrt](assets/b_pr-gesperrt.png) |
+| Hook bei Verena | eingerichtet über `npm ci`, lief bei allen ihren Commits (`92c30b5` bis `6394dde`) durch, lokal brauchte sie ebenfalls npm 11.19.0 | AI-LOG Schwendinger, Eintrag „Lokale Installation“ |
 
 ### Gate-Konfiguration im Überblick
 
 | Sperre | Datei | Prüft | Blockt durch |
 |---|---|---|---|
 | Pre-Commit | `.husky/pre-commit` | `npm run lint`, `npm run typecheck` | Exit-Code ungleich 0 bricht `git commit` ab |
-| CI | `.github/workflows/lint.yml` | `npm ci`, `lint`, `typecheck` | roter Status-Check. Der Merge nach `main` ist nur gesperrt, wenn das Ruleset auf `main` den Check `lint` als Pflicht verlangt |
+| CI | `.github/workflows/lint.yml` | `npm ci`, `lint`, `typecheck` | roter Status-Check, Merge nach `main` über ein Ruleset mit Pflicht-Check `lint` gesperrt |
 
 | Regel | Stufe | Wogegen |
 |---|---|---|
@@ -112,9 +112,9 @@ _Einsatz von KI bei Teil B (Linter als Qualitäts-Gate) für Ctrl Alt Meet. Bran
 
 ## Bewusst nicht mit AI erzeugt
 
-**Stelle** … [eintragen]
+**Stelle** Der Eintrag `"allowScripts": { "esbuild@0.28.2": true }` in der `package.json`.
 
-**Begründung** … [eintragen]
+**Begründung** Claude hat erklärt, warum npm die Installation blockiert, die Entscheidung, was freigegeben wird, habe ich selbst getroffen. Mit `--all` oder ohne feste Version hätten alle Abhängigkeiten, auch künftige, Install-Scripts ausführen dürfen. Das ist eine Sicherheitsentscheidung für das ganze Projekt und betrifft auch Verena. Deshalb habe ich nur das eine Paket mit fester Version freigegeben, das die Installation wirklich braucht, und geprüft, dass `npm ci` damit lokal und in der CI durchläuft.
 
 ---
 
@@ -130,5 +130,5 @@ _Einsatz von KI bei Teil B (Linter als Qualitäts-Gate) für Ctrl Alt Meet. Bran
 - README, Abschnitt „Qualitäts-Gate“: „mit `npm install` automatisch eingerichtet“ geändert auf „mit `npm ci` … (npm 11.19.0 wie in der CI)“. Grund: Bei mir scheiterte `npm ci` mit npm 10, und die Fehlermeldung schlug `npm install` vor. Das hätte die `package-lock.json` umgeschrieben.
 - README: Hinweis zu Windows ergänzt. Grund: Der Hook scheiterte bei mir in GitHub Desktop an der WSL-Bash, in VS Code lief er.
 
-**Anregung, nicht umgesetzt**
-- `.gitattributes` um `* text=auto eol=lf` ergänzen, damit Windows-Commits nicht mit CRLF ankommen. Das betrifft die Konfiguration aus B und bleibt Franziskas Entscheidung.
+**Idee für später**
+`.gitattributes` um `* text=auto eol=lf` ergänzen. Bei mir kamen die ersten Commits sonst mit CRLF an, und Git hat ganze Dateien als geändert angezeigt.
