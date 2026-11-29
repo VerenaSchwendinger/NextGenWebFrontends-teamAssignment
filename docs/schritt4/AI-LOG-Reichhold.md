@@ -122,13 +122,12 @@ _Einsatz von KI bei Teil B (Linter als Qualitäts-Gate) für Ctrl Alt Meet. Bran
 
 **Geprüft** `eslint.config.mjs`, `.husky/pre-commit`, `.github/workflows/lint.yml` und dieses AI-LOG.
 
-**Ergebnis** Alle Mindestanforderungen von B sind erfüllt: Regel gegen `any`, Regeln gegen AI-Code-Smells (`no-unused-vars`, `no-magic-numbers`, `no-console`, `eqeqeq`), Pre-Commit-Hook und GitHub Action blockieren bei Fehlern, zusätzlich `nuxi typecheck`. Die Prüfmethoden sind für mich nachvollziehbar und durch Screenshots belegt.
+**Ergebnis** Teil B erfüllt alle Mindestanforderungen der Angabe. Sehr gut finde ich, dass Franziska `no-magic-numbers` für die `nuxt.config.ts` nicht einfach abgeschaltet hat, sondern benannte Konstanten wie `HTTP_OK` und `ONE_YEAR_IN_SECONDS` eingeführt hat. Damit gilt das Gate für Bestandscode genauso streng wie für neuen AI-Code. Die Nachweis-Tabelle macht die Prüfmethoden für mich gut nachvollziehbar: Jeder Fall vom blockierten Commit bis zum gesperrten PR hat einen eigenen Screenshot, und der Test mit `--no-verify` lief bewusst auf `test/lint-gate`, damit die Testdatei nie in den Arbeitsstand gelangt. Dass die falsche Vorhersage von Claude zu `const unused = 5` offen im Log steht, macht die Gegenprobe glaubwürdig.
 
-**Eigene Gegenprobe** Den Hook habe ich bei mir selbst ausgelöst (Windows, VS Code). Eine Testdatei mit `any`, `==`, `console.log` und einer Magic Number wurde mit vier Fehlern und `husky - pre-commit script failed (code 1)` abgelehnt, es entstand kein Commit (siehe Tabelle, Zeile „Hook bei Verena“).
+**Eigene Gegenprobe** Den Hook habe ich bei mir selbst unter Windows in VS Code ausgelöst. Eine Testdatei mit `any`, `==`, `console.log` und einer Magic Number wurde mit vier Fehlern und `husky - pre-commit script failed (code 1)` abgelehnt, ein Commit entstand nicht (Zeile „Hook bei Verena“ in der Tabelle). Dass npm in der CI auf genau 11.19.0 gepinnt ist, hat mir dabei direkt geholfen: Lokal hatte ich dasselbe Problem mit npm 10, und die Lösung stand schon in Franziskas Log.
 
 **Direkt umgesetzt (in Absprache mit Franziska)**
-- README, Abschnitt „Qualitäts-Gate“: „mit `npm install` automatisch eingerichtet“ geändert auf „mit `npm ci` … (npm 11.19.0 wie in der CI)“. Grund: Bei mir scheiterte `npm ci` mit npm 10, und die Fehlermeldung schlug `npm install` vor. Das hätte die `package-lock.json` umgeschrieben.
-- README: Hinweis zu Windows ergänzt. Grund: Der Hook scheiterte bei mir in GitHub Desktop an der WSL-Bash, in VS Code lief er.
+- README: `npm ci` mit npm 11.19.0 statt `npm install`. Bei mir schlug die npm-Fehlermeldung `npm install` vor, das hätte die `package-lock.json` umgeschrieben.
+- README: Hinweis, dass der Hook in GitHub Desktop an der WSL-Bash scheitert (`execvpe(/bin/bash) failed`), in VS Code aber läuft.
 
-**Idee für später**
-`.gitattributes` um `* text=auto eol=lf` ergänzen. Bei mir kamen die ersten Commits sonst mit CRLF an, und Git hat ganze Dateien als geändert angezeigt.
+**Fazit** Von meiner Seite keine Änderungen nötig, Code und Log passen zusammen.
