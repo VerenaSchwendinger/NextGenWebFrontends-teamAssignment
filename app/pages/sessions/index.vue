@@ -8,7 +8,7 @@ useHead({ title: 'Sessions · Ctrl Alt Meet' })
 
 <template>
   <section class="sessions">
-    <h1 class="sessions__title">Sessions</h1>
+    <h1 id="sessions-title" class="sessions__title">Sessions</h1>
 
     <SessionFilter
       v-model:track="filters.track"
@@ -22,7 +22,12 @@ useHead({ title: 'Sessions · Ctrl Alt Meet' })
       {{ filtered.length }} von {{ sessions.length }} Sessions
     </p>
 
-    <SessionList :sessions="filtered" :tracks-by-id="tracksById" :rooms-by-id="roomsById" />
+    <SessionList
+      :sessions="filtered"
+      :tracks-by-id="tracksById"
+      :rooms-by-id="roomsById"
+      labelledby="sessions-title"
+    />
   </section>
 </template>
 

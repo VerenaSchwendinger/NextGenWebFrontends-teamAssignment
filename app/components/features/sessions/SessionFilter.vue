@@ -16,7 +16,8 @@ defineEmits<{ reset: [] }>()
 </script>
 
 <template>
-  <form class="session-filter" @submit.prevent>
+  <!-- role search + label: screen readers can jump straight to the filter -->
+  <form class="session-filter" role="search" aria-label="Sessions filtern" @submit.prevent>
     <label class="session-filter__field">
       <span>Track</span>
       <select v-model="track">

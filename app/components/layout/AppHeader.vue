@@ -64,7 +64,7 @@ watch(() => route.fullPath, close)
         </li>
       </ul>
     </nav>
-    <img src="/logo.svg" alt="" class="app-header__mark" width="40" height="40" />
+    <img src="/logo.svg" alt="" class="app-header__mark" width="40" height="40" >
   </header>
 </template>
 
@@ -80,6 +80,11 @@ watch(() => route.fullPath, close)
   gap: var(--space-2) var(--space-4);
   padding: var(--space-4) var(--space-page-gutter);
   background: var(--color-action);
+}
+
+/* The global focus ring has the same color as the header background, so it would be invisible here */
+.app-header :focus-visible {
+  outline-color: var(--color-on-action);
 }
 
 .app-header__logo {

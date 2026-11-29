@@ -1,0 +1,2 @@
+# Shell scripts must keep LF line endings, otherwise git hooks fail on Linux and macOS
+.husky/* text eol=lf
