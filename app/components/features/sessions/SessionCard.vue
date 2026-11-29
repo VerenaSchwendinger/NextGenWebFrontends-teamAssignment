@@ -20,9 +20,10 @@ defineProps<{
     </h2>
 
     <div class="session-card__tags">
-      <BaseTag v-if="track">{{ track.name }}</BaseTag>
-      <BaseTag>{{ session.level }}</BaseTag>
-      <BaseTag>{{ session.format }}</BaseTag>
+      <!-- Visible tags stay short, screen readers get the category in front of the value -->
+      <BaseTag v-if="track"><span class="sr-only">Track: </span>{{ track.name }}</BaseTag>
+      <BaseTag><span class="sr-only">Level: </span>{{ session.level }}</BaseTag>
+      <BaseTag><span class="sr-only">Format: </span>{{ session.format }}</BaseTag>
     </div>
 
     <!-- Slot for AddToProgramButton (part E, document 03) -->
