@@ -115,3 +115,23 @@ _Einsatz von KI bei Teil B (Linter als Qualitäts-Gate) für Ctrl Alt Meet. Bran
 **Stelle** Der Eintrag `"allowScripts": { "esbuild@0.28.2": true }` in der `package.json`.
 
 **Begründung** Claude hat erklärt, warum npm die Installation blockiert, die Entscheidung, was freigegeben wird, habe ich selbst getroffen. Mit `--all` oder ohne feste Version hätten alle Abhängigkeiten, auch künftige, Install-Scripts ausführen dürfen. Das ist eine Sicherheitsentscheidung für das ganze Projekt und betrifft auch Verena. Deshalb habe ich nur das eine Paket mit fester Version freigegeben, das die Installation wirklich braucht, und geprüft, dass `npm ci` damit lokal und in der CI durchläuft.
+
+---
+
+## Cross-Review von Teil A (Verena)
+
+**Datum** 2026-11-29
+
+**Gate** `npm run lint` ohne Fehler, `npm run typecheck` mit `Type check passed in 2.86s` auf Stand `2e21329`.
+
+**Code** Diff `3059eaf..2e21329` in `app/` gelesen (6 Dateien). Skip-Link und `<main id="main" tabindex="-1">` in `app.vue`, `scroll-padding-top`, Fokusring in `AppHeader.vue`, `role="search"` in `SessionFilter.vue`, `aria-labelledby` in `SessionList.vue` und die Präfixe `Track:`, `Level:`, `Format:` in `SessionCard.vue` entsprechen dem Eintrag „Umsetzung“. `SessionList` wird nur auf `/sessions` verwendet, der optionale Prop `labelledby` ist dort gesetzt.
+
+**Selbst getestet** Mit `npm run dev` in Chrome auf `/sessions`. Der Skip-Link erscheint beim ersten Tab, nach Enter landet der Fokus im Filter. Der Fokusring im Header ist beim Tabben weiß und deutlich sichtbar. Beim Tabben durch die Liste bleibt jedes fokussierte Element unterhalb des Sticky-Headers sichtbar.
+
+**AI-LOG** Alle 4 Einträge haben die sieben Felder. Die Prüfmethoden zu Skip-Link und Fokusring habe ich mit ihrer Beschreibung wiederholt und dasselbe Ergebnis bekommen.
+
+**Anmerkungen**
+- Sehr gut gefunden ist der unsichtbare Fokusring im Header. Der Fehler wäre beim Lesen des Codes kaum aufgefallen, erst der Abgleich mit `tokens.css` und das Tabben haben ihn sichtbar gemacht. Auch dass Verena die falschen AI-Befunde (`:focus-visible`, Dark Mode) offen im Log stehen lässt, macht ihre Prüfmethoden für mich gut nachvollziehbar.
+- Kleine Randnotiz zu `a496786`. Der Commit heißt „add screen reader context to session tags“, enthält aber den Filter-Landmark, die Tags folgen in `1c23fea`. Das hat Verena selbst im Log und in der Commit-Nachricht offengelegt, die Historie bleibt also klar.
+- Neben der neuen globalen Klasse `.sr-only` gibt es noch `.app-header__sr-only` und `.add-to-program__sr-only`. Sie im Rahmen von A nicht umzustellen, finde ich sinnvoll. Für später wäre es eine schöne Aufräumarbeit, alles auf die globale Klasse zu bringen.
+- Von meiner Seite keine Änderungen nötig, Code und Log passen zusammen.
