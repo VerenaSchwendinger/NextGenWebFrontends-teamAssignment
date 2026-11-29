@@ -20,7 +20,7 @@ _Einsatz von KI bei Teil A (Barrierefreiheit der Session-Liste) für Ctrl Alt Me
 - **Zweck** Die Barrierefreiheits-Verbesserungen auf unserem Branch umsetzen, sodass sie durch das Qualitäts-Gate aus B kommen (`npm run lint`, `npm run typecheck`).
 - **Übernommen** Skip-Link „Zum Inhalt springen“ und `<main id="main" tabindex="-1">` in `app.vue`. `scroll-padding-top`, damit fokussierte Elemente nicht unter dem Sticky-Header verschwinden. Fokusring im Header in `--color-on-action`, weil er vorher dieselbe Farbe wie der Header-Hintergrund hatte. `aria-labelledby` für die Session-Liste, unsichtbare Präfixe „Track:“, „Level:“, „Format:“ vor den Tags, `role="search"` mit `aria-label` am Filterformular.
 - **Korrigiert/Abgelehnt** `aria-pressed` nicht umgesetzt (siehe vorheriger Eintrag). Die doppelten sr-only-Klassen in `AppHeader.vue` und `AddToProgramButton.vue` habe ich nicht auf die neue globale Klasse umgestellt, weil das ein zusätzliches Refactoring wäre und die Angabe nur eine Erweiterung verlangt. Den Kontrastwert für ein Dark Theme habe ich nachträglich gestrichen: Das Dark Theme ist in `tokens.css` nur vorbereitet und auskommentiert, beim manuellen Test ließ es sich nicht aktivieren.
-- **Prüfmethode** In Claudes Umgebung: `npm run lint` und `npm run typecheck` vor und nach der Änderung ohne Fehler. `npm run build` und das HTML von `/sessions` geprüft: Skip-Link, `aria-labelledby`, `role="search"` und 60 sr-only-Präfixe (20 Sessions × 3 Tags) sind im Server-HTML vorhanden. Kontrast Fokusring auf Header nach WCAG-Formel: vorher 1,0:1, nachher 7,78:1, gefordert sind 3:1.
+- **Prüfmethode** In Claudes Umgebung: `npm run lint` und `npm run typecheck` vor und nach der Änderung ohne Fehler. `npm run build` und das HTML von `/sessions` geprüft: Skip-Link, `aria-labelledby`, `role="search"` und 60 sr-only-Präfixe (20 Sessions × 3 Tags) sind im Server-HTML vorhanden. Kontrast Fokusring auf Header nach WCAG-Formel: vorher 1,0:1, nachher 7,78:1, gefordert sind 3:1. Pre-Commit-Hook bei jedem Commit durchgelaufen, GitHub Actions nach `574c298` grün. Commits `92c30b5` bis `574c298` (in `a496786` steckt der Filter, die Tags folgen in `1c23fea`, `574c298` stellt die Zeilenenden auf LF zurück).
 
 ### 2026-11-29 · Lokale Installation, ESLint nicht gefunden
 
@@ -46,7 +46,7 @@ _Einsatz von KI bei Teil A (Barrierefreiheit der Session-Liste) für Ctrl Alt Me
   - Windows-Sprachausgabe: Beim Tab auf den ersten Session-Titel kommt „Sessions, Liste“ und dann der Titel. Mit Pfeil nach unten werden die Tags mit Präfix vorgelesen. Mit D wird der Filter als „Suchen-Landmark“ angesagt.
 
 
-  ---
+---
 
 ## Bewusst nicht mit AI erzeugt
 
