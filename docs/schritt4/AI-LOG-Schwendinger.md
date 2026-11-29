@@ -16,11 +16,11 @@ _Einsatz von KI bei Teil A (Barrierefreiheit der Session-Liste) für Ctrl Alt Me
 ### 2026-11-29 · Umsetzung auf dem Teambranch
 
 - **Tool** Claude (claude.ai, Code-Session, Branch `06b_aiWorkflow` lokal ausgecheckt)
-- **Prompt** „https://github.com/VerenaSchwendinger/NextGenWebFrontends-teamAssignment/tree/06b_aiWorkflow Setze die Barrierefreiheits-Verbesserungen für die Session-Liste auf unserem Teambranch `06b_aiWorkflow` um, sodass Lint und Typecheck aus Teil B durchlaufen.
+- **Prompt** https://github.com/VerenaSchwendinger/NextGenWebFrontends-teamAssignment/tree/06b_aiWorkflow Setze die Barrierefreiheits-Verbesserungen für die Session-Liste auf unserem Teambranch `06b_aiWorkflow` um, sodass Lint und Typecheck aus Teil B durchlaufen.
 - **Zweck** Die Barrierefreiheits-Verbesserungen auf unserem Branch umsetzen, sodass sie durch das Qualitäts-Gate aus B kommen (`npm run lint`, `npm run typecheck`).
 - **Übernommen** Skip-Link „Zum Inhalt springen“ und `<main id="main" tabindex="-1">` in `app.vue`. `scroll-padding-top`, damit fokussierte Elemente nicht unter dem Sticky-Header verschwinden. Fokusring im Header in `--color-on-action`, weil er vorher dieselbe Farbe wie der Header-Hintergrund hatte. `aria-labelledby` für die Session-Liste, unsichtbare Präfixe „Track:“, „Level:“, „Format:“ vor den Tags, `role="search"` mit `aria-label` am Filterformular.
-- **Korrigiert/Abgelehnt** `aria-pressed` nicht umgesetzt (siehe vorheriger Eintrag). Die doppelten sr-only-Klassen in `AppHeader.vue` und `AddToProgramButton.vue` habe ich nicht auf die neue globale Klasse umgestellt, weil das ein zusätzliches Refactoring wäre und die Angabe nur eine Erweiterung verlangt.
-- **Prüfmethode** In Claudes Umgebung: `npm run lint` und `npm run typecheck` vor und nach der Änderung ohne Fehler. `npm run build` und das HTML von `/sessions` geprüft: Skip-Link, `aria-labelledby`, `role="search"` und 60 sr-only-Präfixe (20 Sessions × 3 Tags) sind im Server-HTML vorhanden. Kontrast Fokusring auf Header nach WCAG-Formel: vorher 1,0:1, nachher 7,78:1 (hell) und 10,07:1 (dunkel), gefordert sind 3:1. Lokale Prüfung siehe die folgenden Einträge.
+- **Korrigiert/Abgelehnt** `aria-pressed` nicht umgesetzt (siehe vorheriger Eintrag). Die doppelten sr-only-Klassen in `AppHeader.vue` und `AddToProgramButton.vue` habe ich nicht auf die neue globale Klasse umgestellt, weil das ein zusätzliches Refactoring wäre und die Angabe nur eine Erweiterung verlangt. Den Kontrastwert für ein Dark Theme habe ich nachträglich gestrichen: Das Dark Theme ist in `tokens.css` nur vorbereitet und auskommentiert, beim manuellen Test ließ es sich nicht aktivieren.
+- **Prüfmethode** In Claudes Umgebung: `npm run lint` und `npm run typecheck` vor und nach der Änderung ohne Fehler. `npm run build` und das HTML von `/sessions` geprüft: Skip-Link, `aria-labelledby`, `role="search"` und 60 sr-only-Präfixe (20 Sessions × 3 Tags) sind im Server-HTML vorhanden. Kontrast Fokusring auf Header nach WCAG-Formel: vorher 1,0:1, nachher 7,78:1, gefordert sind 3:1.
 
 ### 2026-11-29 · Lokale Installation, ESLint nicht gefunden
 
@@ -30,3 +30,26 @@ _Einsatz von KI bei Teil A (Barrierefreiheit der Session-Liste) für Ctrl Alt Me
 - **Übernommen** Ursache: Nach dem Holen des Branches waren die neuen Abhängigkeiten aus B (ESLint, Husky, vue-tsc) nicht installiert. `npm ci` scheiterte mit `Missing: crossws@0.4.17 from lock file`, weil mein npm 10.9.3 die mit npm 11 geschriebene Lock-Datei anders liest, wie in Franziskas Log beschrieben. Lösung: `npm install -g npm@11.19.0`, danach `npm ci`.
 - **Korrigiert/Abgelehnt** Den Vorschlag aus der npm-Fehlermeldung, `npm install` auszuführen, habe ich nicht befolgt, weil das die `package-lock.json` umgeschrieben hätte. Den Hinweis auf Nuxt 4.7.0 habe ich ignoriert, ein Upgrade gehört nicht zu Teil A. Node 22.19.0 erzeugt eine Warnung (Nuxt verlangt ab 22.22.3), blockiert aber nichts. Das Update mache ich separat.
 - **Prüfmethode** `npm -v` zeigt 11.19.0. `npm run lint` ohne Ausgabe, `npm run typecheck` mit `Type check passed in 9.07s`. `git status` zeigt keine Änderung an `package-lock.json`.
+
+### 2026-11-29 · Anleitung für die manuellen Tests
+
+- **Tool** Claude (claude.ai, Code-Session)
+- **Prompt** Erstelle eine Schritt-für-Schritt-Anleitung, mit der ich Skip-Link, Fokusring, Sticky-Header, ARIA-Namen und Screenreader-Ansagen der Session-Liste manuell prüfen kann.
+- **Zweck** Die Änderungen nicht nur im Code, sondern in der tatsächlichen Nutzung mit Tastatur und Screenreader prüfen.
+- **Übernommen** Die Testschritte für Tastatur, den Accessibility-Baum in den Chrome DevTools und die Windows-Sprachausgabe.
+- **Korrigiert/Abgelehnt** Den Dark-Mode-Test habe ich gestrichen, weil es kein aktives Dark Theme gibt (siehe Korrektur im Eintrag zur Umsetzung). Für Tags schlug Claude zuerst vor, den Namen direkt am `<span>` abzulesen. Dort zeigt Chrome aber „Element not interesting for accessibility“, erst die Ansicht „Show accessibility tree“ zeigt den Text. Lighthouse habe ich weggelassen: Chrome blendete beim Laden von `localhost:3000` eine Zwischenseite ein, der Bericht prüfte nur `chrome-error://chromewebdata/`, und über `127.0.0.1` war der Dev-Server nicht erreichbar.
+- **Prüfmethode** Manuell am 29.11. in Chrome auf `/sessions` mit `npm run dev`:
+  - Skip-Link: erscheint beim ersten Tab, Enter führt zu `/sessions#main`, der nächste Tab landet direkt im Filter „Alle Tracks“, Logo und Navigation werden übersprungen.
+  - Fokusring Header: beim Tabben durch Logo, „Sessions“, „Speaker“ und „Mein Programm“ weiß und deutlich sichtbar.
+  - Sticky-Header: Mit Tab nach unten und Shift+Tab zurück scrollt die Seite mit, jedes fokussierte Element bleibt samt Rahmen ganz sichtbar.
+  - Accessibility-Baum: Formular als `search "Sessions filtern"`, Liste als `list "Sessions"`, Tags als `StaticText "Track:"`, `"Level:"`, `"Format:"` vor dem jeweiligen Wert. Nachweis im Screenshot [Accessibility-Baum](assets/a_accessibility-tree.png).
+  - Windows-Sprachausgabe: Beim Tab auf den ersten Session-Titel kommt „Sessions, Liste“ und dann der Titel. Mit Pfeil nach unten werden die Tags mit Präfix vorgelesen. Mit D wird der Filter als „Suchen-Landmark“ angesagt.
+
+
+  ---
+
+## Bewusst nicht mit AI erzeugt
+
+**Stelle** Die Durchführung und Bewertung der manuellen Tests mit Tastatur und Screenreader.
+
+**Begründung** Claude kann prüfen, ob ein ARIA-Attribut im HTML steht, aber nicht, was ein Screenreader daraus tatsächlich vorliest oder ob der Fokus beim Tabben sichtbar bleibt. Das zeigte sich zweimal: Die erste Analyse übersah den unsichtbaren Fokusring, und der vorgeschlagene Dark-Mode-Test bezog sich auf ein Theme, das es gar nicht gibt. Die Anleitung stammt von Claude, die Durchführung und die Ergebnisse oben sind von mir.
