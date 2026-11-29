@@ -5,12 +5,13 @@ Konferenzplattform für die FrontendNow, Projektarbeit in der LV NextGen Web Fro
 ## Voraussetzungen
 
 - Node.js 22.22.3 oder neuer, empfohlen 24 LTS
-- npm
+- npm 11.19.0 (wie in der CI)
 
 ## Setup
 
 ```bash
-npm install
+npm install -g npm@11.19.0
+npm ci
 ```
 
 ## Entwicklung starten
@@ -157,11 +158,9 @@ Bei Sicherheit und Berechtigungen entscheide ich selbst. allowScripts pauschal m
 
 Überrascht hat mich, wie sicher Claude auch dann klang, wenn es danebenlag. In der ersten Analyse nannte es fehlende `:focus-visible`-Styles als Mangel, obwohl in `app.vue` längst eine globale Regel steht. Es hatte nur die Komponenten gelesen. Beim zweiten Blick in `tokens.css` kam dann ein echter, versteckter Fehler heraus: Fokusring und Header-Hintergrund sind beide `green-700`, der Kontrast lag bei 1,0:1, der Fokus war im Header also unsichtbar. Dieselbe Analyse lieferte damit einen falschen und einen echten Befund, beide gleich überzeugend formuliert. Unterscheiden konnte ich sie nur durch den Abgleich mit dem Code.
 
-
 **ii. Wo habe ich einen AI-Vorschlag bewusst abgelehnt oder stark verändert?**
 
 Claude schlug vor, dem Button „Zum Programm hinzufügen“ `aria-pressed` zu geben. Das habe ich verworfen. Der Button wechselt seine Beschriftung bereits zu „Aus Programm entfernen“. Mit `aria-pressed` zusätzlich würde der Screenreader den Zustand doppelt ansagen, etwa „Aus Programm entfernen, gedrückt“, und das klingt, als wäre die Aktion schon ausgeführt. Der Vorschlag war nicht falsch, für unseren Button aber die schlechtere Lösung. Stark verändert habe ich außerdem die Testanleitung. Claude wollte den Fokusring auch im Dark Mode prüfen und hatte dafür schon einen Kontrastwert ins Log geschrieben. Beim Test ließ sich kein Dark Mode aktivieren, weil unser Dark Theme in `tokens.css` nur auskommentiert vorbereitet ist. Den Wert habe ich gestrichen.
-
 
 **iii. Wo würde ich AI künftig bewusst nicht einsetzen?**
 
@@ -169,7 +168,7 @@ Bei Tastatur- und Screenreader-Tests. Claude konnte belegen, dass `aria-labelled
 
 ### Gemeinsame Schlussbemerkung
 
-…
+Einig sind wir uns, dass Claude bei den schwierigen Diagnosen richtig lag (npm-Versionen in der CI, unsichtbarer Fokusring im Header) und bei scheinbar einfachen Aussagen danebenlag (Magic Numbers, `:focus-visible`, ein nicht existierender Dark Mode), und zwar immer gleich selbstsicher. Bei uns beiden kam der eigentliche Nachweis erst durch den echten Lauf: der gesperrte PR mit Ruleset bei B, die Sprachausgabe bei A. Unterschiedlich gewichten wir, wo AI fehl am Platz ist: Franziska zieht die Grenze bei Sicherheit und Berechtigungen, Verena bei Tests, die nur ein Mensch wahrnehmen kann.
 
 ## Team
 
