@@ -89,7 +89,7 @@ _Einsatz von KI bei Teil B (Linter als Qualitäts-Gate) für Ctrl Alt Meet. Bran
 | CI nach `--no-verify` | rot bei `npm run lint` (Lint #3) | ![CI Log](assets/b_ci-blockiert-log.png) |
 | Pull Request mit rotem Check, ohne Ruleset | Check rot, Merge trotzdem möglich | ![PR ohne Ruleset](assets/b_pr-ohne-ruleset.png) |
 | Pull Request mit rotem Check, mit Ruleset | Merge gesperrt („Required checks failing“) | ![PR gesperrt](assets/b_pr-gesperrt.png) |
-| Hook bei Verena | eingerichtet über `npm ci`, lief bei allen ihren Commits (`92c30b5` bis `6394dde`) durch, lokal brauchte sie ebenfalls npm 11.19.0 | AI-LOG Schwendinger, Eintrag „Lokale Installation“ |
+| Hook bei Verena | eingerichtet über `npm ci`, lief bei allen ihren Commits (`92c30b5` bis `6394dde`) durch, lokal brauchte sie ebenfalls npm 11.19.0. Gegenprobe mit fehlerhafter Testdatei: blockiert mit vier Fehlern, `code 1`, kein Commit angelegt | AI-LOG Schwendinger, Eintrag „Lokale Installation“, und ![Pre-Commit blockiert bei Verena](assets/b_pre-commit-blockiert-verena.png) |
 
 ### Gate-Konfiguration im Überblick
 
@@ -118,20 +118,17 @@ _Einsatz von KI bei Teil B (Linter als Qualitäts-Gate) für Ctrl Alt Meet. Bran
 
 ---
 
-## Cross-Review von Teil A (Verena)
+## Cross-Review durch Verena Schwendinger (2026-11-29)
 
-**Datum** 2026-11-29
+**Geprüft** `eslint.config.mjs`, `.husky/pre-commit`, `.github/workflows/lint.yml` und dieses AI-LOG.
 
-**Gate** `npm run lint` ohne Fehler, `npm run typecheck` mit `Type check passed in 2.86s` auf Stand `2e21329`.
+**Ergebnis** Alle Mindestanforderungen von B sind erfüllt: Regel gegen `any`, Regeln gegen AI-Code-Smells (`no-unused-vars`, `no-magic-numbers`, `no-console`, `eqeqeq`), Pre-Commit-Hook und GitHub Action blockieren bei Fehlern, zusätzlich `nuxi typecheck`. Die Prüfmethoden sind für mich nachvollziehbar und durch Screenshots belegt.
 
-**Code** Diff `3059eaf..2e21329` in `app/` gelesen (6 Dateien). Skip-Link und `<main id="main" tabindex="-1">` in `app.vue`, `scroll-padding-top`, Fokusring in `AppHeader.vue`, `role="search"` in `SessionFilter.vue`, `aria-labelledby` in `SessionList.vue` und die Präfixe `Track:`, `Level:`, `Format:` in `SessionCard.vue` entsprechen dem Eintrag „Umsetzung“. `SessionList` wird nur auf `/sessions` verwendet, der optionale Prop `labelledby` ist dort gesetzt.
+**Eigene Gegenprobe** Den Hook habe ich bei mir selbst ausgelöst (Windows, VS Code). Eine Testdatei mit `any`, `==`, `console.log` und einer Magic Number wurde mit vier Fehlern und `husky - pre-commit script failed (code 1)` abgelehnt, es entstand kein Commit (siehe Tabelle, Zeile „Hook bei Verena“).
 
-**Selbst getestet** Mit `npm run dev` in Chrome auf `/sessions`. Der Skip-Link erscheint beim ersten Tab, nach Enter landet der Fokus im Filter. Der Fokusring im Header ist beim Tabben weiß und deutlich sichtbar. Beim Tabben durch die Liste bleibt jedes fokussierte Element unterhalb des Sticky-Headers sichtbar.
+**Direkt umgesetzt (in Absprache mit Franziska)**
+- README, Abschnitt „Qualitäts-Gate“: „mit `npm install` automatisch eingerichtet“ geändert auf „mit `npm ci` … (npm 11.19.0 wie in der CI)“. Grund: Bei mir scheiterte `npm ci` mit npm 10, und die Fehlermeldung schlug `npm install` vor. Das hätte die `package-lock.json` umgeschrieben.
+- README: Hinweis zu Windows ergänzt. Grund: Der Hook scheiterte bei mir in GitHub Desktop an der WSL-Bash, in VS Code lief er.
 
-**AI-LOG** Alle 4 Einträge haben die sieben Felder. Die Prüfmethoden zu Skip-Link und Fokusring habe ich mit ihrer Beschreibung wiederholt und dasselbe Ergebnis bekommen.
-
-**Anmerkungen**
-- Sehr gut gefunden ist der unsichtbare Fokusring im Header. Der Fehler wäre beim Lesen des Codes kaum aufgefallen, erst der Abgleich mit `tokens.css` und das Tabben haben ihn sichtbar gemacht. Auch dass Verena die falschen AI-Befunde (`:focus-visible`, Dark Mode) offen im Log stehen lässt, macht ihre Prüfmethoden für mich gut nachvollziehbar.
-- Kleine Randnotiz zu `a496786`. Der Commit heißt „add screen reader context to session tags“, enthält aber den Filter-Landmark, die Tags folgen in `1c23fea`. Das hat Verena selbst im Log und in der Commit-Nachricht offengelegt, die Historie bleibt also klar.
-- Neben der neuen globalen Klasse `.sr-only` gibt es noch `.app-header__sr-only` und `.add-to-program__sr-only`. Sie im Rahmen von A nicht umzustellen, finde ich sinnvoll. Für später wäre es eine schöne Aufräumarbeit, alles auf die globale Klasse zu bringen.
-- Von meiner Seite keine Änderungen nötig, Code und Log passen zusammen.
+**Idee für später**
+`.gitattributes` um `* text=auto eol=lf` ergänzen. Bei mir kamen die ersten Commits sonst mit CRLF an, und Git hat ganze Dateien als geändert angezeigt.
