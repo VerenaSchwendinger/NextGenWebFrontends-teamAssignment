@@ -149,19 +149,21 @@ Beim ersten Lint-Lauf kamen alle zwölf Fehler aus den Workbox-Regeln der nuxt.c
 
 Bei Sicherheit und Berechtigungen entscheide ich selbst. allowScripts pauschal mit --all freizugeben oder npm audit fix --force hätte die Installation schnell gelöst, aber alle Install-Scripts erlaubt oder Major-Upgrades erzwungen. Freigegeben habe ich nur esbuild@0.28.2. Auch den Nachweis, dass das Gate blockt, überlasse ich nicht der AI. Claude ging davon aus, dass ein roter Check den Merge sperrt. Im PR war der Merge-Button trotzdem aktiv, weil auf main kein Ruleset existiert. Ob eine Sperre greift, zeigt nur der echte Lauf.
 
-### Verena Schwendinger (Teil A, …)
+### Verena Schwendinger (Teil A, Barrierefreiheit)
 
 **i. Was hat mich beim AI-Einsatz am meisten überrascht?**
 
-…
+Überrascht hat mich, wie sicher Claude auch dann klang, wenn es danebenlag. In der ersten Analyse nannte es fehlende `:focus-visible`-Styles als Mangel, obwohl in `app.vue` längst eine globale Regel steht. Es hatte nur die Komponenten gelesen. Beim zweiten Blick in `tokens.css` kam dann ein echter, versteckter Fehler heraus: Fokusring und Header-Hintergrund sind beide `green-700`, der Kontrast lag bei 1,0:1, der Fokus war im Header also unsichtbar. Dieselbe Analyse lieferte damit einen falschen und einen echten Befund, beide gleich überzeugend formuliert. Unterscheiden konnte ich sie nur durch den Abgleich mit dem Code.
+
 
 **ii. Wo habe ich einen AI-Vorschlag bewusst abgelehnt oder stark verändert?**
 
-…
+Claude schlug vor, dem Button „Zum Programm hinzufügen“ `aria-pressed` zu geben. Das habe ich verworfen. Der Button wechselt seine Beschriftung bereits zu „Aus Programm entfernen“. Mit `aria-pressed` zusätzlich würde der Screenreader den Zustand doppelt ansagen, etwa „Aus Programm entfernen, gedrückt“, und das klingt, als wäre die Aktion schon ausgeführt. Der Vorschlag war nicht falsch, für unseren Button aber die schlechtere Lösung. Stark verändert habe ich außerdem die Testanleitung. Claude wollte den Fokusring auch im Dark Mode prüfen und hatte dafür schon einen Kontrastwert ins Log geschrieben. Beim Test ließ sich kein Dark Mode aktivieren, weil unser Dark Theme in `tokens.css` nur auskommentiert vorbereitet ist. Den Wert habe ich gestrichen.
+
 
 **iii. Wo würde ich AI künftig bewusst nicht einsetzen?**
 
-…
+Bei Tastatur- und Screenreader-Tests. Claude konnte belegen, dass `aria-labelledby`, `role="search"` und die unsichtbaren Präfixe im HTML stehen. Ob das etwas bringt, zeigte erst mein eigener Durchlauf: Die Windows-Sprachausgabe sagt jetzt „Sessions, Liste“ statt nur „Liste“, der Filter ist als „Suchen-Landmark“ anspringbar, und die Tags werden als „Level: Einsteiger“ vorgelesen. Dass der Fokusring im Header vorher unsichtbar war, sieht man ebenfalls erst beim Tabben. Auch Lighthouse half hier nicht. Der Lauf scheiterte lokal an einer Chrome-Zwischenseite, und die Präfixe der Tags hätte es ohnehin nicht erkannt. Barrierefreiheit muss man ausprobieren, nicht nur im Code nachlesen.
 
 ### Gemeinsame Schlussbemerkung
 
