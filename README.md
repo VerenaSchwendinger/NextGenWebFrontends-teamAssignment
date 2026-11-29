@@ -165,7 +165,7 @@ Claude schlug vor, dem Button „Zum Programm hinzufügen“ `aria-pressed` zu g
 
 **iii. Wo würde ich AI künftig bewusst nicht einsetzen?**
 
-Bei Tastatur- und Screenreader-Tests. Claude konnte belegen, dass `aria-labelledby`, `role="search"` und die unsichtbaren Präfixe im HTML stehen. Ob das etwas bringt, zeigte erst mein eigener Durchlauf: Die Windows-Sprachausgabe sagt jetzt „Sessions, Liste“ statt nur „Liste“, der Filter ist als „Suchen-Landmark“ anspringbar, und die Tags werden als „Level: Einsteiger“ vorgelesen. Dass der Fokusring im Header vorher unsichtbar war, sieht man ebenfalls erst beim Tabben. Auch Lighthouse half hier nicht. Der Lauf scheiterte lokal an einer Chrome-Zwischenseite, und die Präfixe der Tags hätte es ohnehin nicht erkannt. Barrierefreiheit muss man ausprobieren, nicht nur im Code nachlesen.
+Bei Tastatur- und Screenreader-Tests. Claude konnte belegen, dass `aria-labelledby`, `role="search"` und die unsichtbaren Präfixe im HTML stehen. Ob das etwas bringt, zeigte erst mein eigener Durchlauf: Die Windows-Sprachausgabe sagt jetzt „Sessions, Liste“, vorher hatte die Liste keinen Namen, der Filter ist als „Suchen-Landmark“ anspringbar, und die Tags werden als „Level: Einsteiger“ vorgelesen. Dass der Fokusring im Header vorher unsichtbar war, sieht man ebenfalls erst beim Tabben. Auch Lighthouse half hier nicht. Der Lauf scheiterte lokal an einer Chrome-Zwischenseite, und die Präfixe der Tags hätte es ohnehin nicht erkannt. Barrierefreiheit muss man ausprobieren, nicht nur im Code nachlesen.
 
 ### Gemeinsame Schlussbemerkung
 

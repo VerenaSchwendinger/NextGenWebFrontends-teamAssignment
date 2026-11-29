@@ -89,7 +89,7 @@ _Einsatz von KI bei Teil B (Linter als Qualitäts-Gate) für Ctrl Alt Meet. Bran
 | CI nach `--no-verify` | rot bei `npm run lint` (Lint #3) | ![CI Log](assets/b_ci-blockiert-log.png) |
 | Pull Request mit rotem Check, ohne Ruleset | Check rot, Merge trotzdem möglich | ![PR ohne Ruleset](assets/b_pr-ohne-ruleset.png) |
 | Pull Request mit rotem Check, mit Ruleset | Merge gesperrt („Required checks failing“) | ![PR gesperrt](assets/b_pr-gesperrt.png) |
-| Hook bei Verena | eingerichtet über `npm ci`, lief bei allen ihren Commits (`92c30b5` bis `6394dde`) durch, lokal brauchte sie ebenfalls npm 11.19.0 | AI-LOG Schwendinger, Eintrag „Lokale Installation“ |
+| Hook bei Verena | eingerichtet über `npm ci`, lief bei allen ihren Commits (`92c30b5` bis `6394dde`) durch, lokal brauchte sie ebenfalls npm 11.19.0. Gegenprobe mit fehlerhafter Testdatei: blockiert mit vier Fehlern, `code 1`, kein Commit angelegt | AI-LOG Schwendinger, Eintrag „Lokale Installation“, und ![Pre-Commit blockiert bei Verena](assets/b_pre-commit-blockiert-verena.png) |
 
 ### Gate-Konfiguration im Überblick
 

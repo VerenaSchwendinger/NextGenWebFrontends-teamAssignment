@@ -45,7 +45,6 @@ _Einsatz von KI bei Teil A (Barrierefreiheit der Session-Liste) für Ctrl Alt Me
   - Accessibility-Baum: Formular als `search "Sessions filtern"`, Liste als `list "Sessions"`, Tags als `StaticText "Track:"`, `"Level:"`, `"Format:"` vor dem jeweiligen Wert. Nachweis im Screenshot [Accessibility-Baum](assets/a_accessibility-tree.png).
   - Windows-Sprachausgabe: Beim Tab auf den ersten Session-Titel kommt „Sessions, Liste“ und dann der Titel. Mit Pfeil nach unten werden die Tags mit Präfix vorgelesen. Mit D wird der Filter als „Suchen-Landmark“ angesagt.
 
-
 ---
 
 ## Bewusst nicht mit AI erzeugt
