@@ -147,7 +147,7 @@ Beim ersten Lint-Lauf kamen alle zwölf Fehler aus den Workbox-Regeln der nuxt.c
 
 **iii. Wo würde ich AI künftig bewusst nicht einsetzen?**
 
-Bei Sicherheit und Berechtigungen entscheide ich selbst. allowScripts pauschal mit --all freizugeben oder npm audit fix --force hätte die Installation schnell gelöst, aber alle Install-Scripts erlaubt oder Major-Upgrades erzwungen. Freigegeben habe ich nur esbuild@0.28.2. Auch den Nachweis, dass das Gate blockt, überlasse ich nicht der AI. Claude ging davon aus, dass ein roter Check den Merge sperrt. Im PR war der Merge-Button trotzdem aktiv, weil auf main kein Ruleset existiert. Ob eine Sperre greift, zeigt nur der echte Lauf.
+Bei Sicherheit und Berechtigungen entscheide ich selbst. allowScripts pauschal mit --all freizugeben oder npm audit fix --force hätte die Installation schnell gelöst, aber alle Install-Scripts erlaubt oder Major-Upgrades erzwungen. Freigegeben habe ich nur esbuild@0.28.2. Auch den Nachweis, dass das Gate blockt, überlasse ich nicht der AI. Claude hatte vorhergesagt, welche Zeilen no-magic-numbers meldet, und lag falsch. Ob eine Regel oder Sperre greift, zeigt nur der echte Lauf, also der blockierte Commit, der rote CI-Log und der gesperrte PR.
 
 ### Verena Schwendinger (Teil A, Barrierefreiheit)
 
